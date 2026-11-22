@@ -1,0 +1,49 @@
+
+name: ShopEasy CI
+
+on:
+  push:
+    branches: [main, lab6-ci]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: LAB 6/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: LAB 6
+
+      - name: Lint
+        run: npm run lint
+        working-directory: LAB 6
+
+      - name: Test
+        run: npm test
+        working-directory: LAB 6
+
+      - name: Build
+        run: npm run build
+        working-directory: LAB 6
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShopEasy-Node-${{ matrix.node-version }}
+          path: LAB 6/dist/
