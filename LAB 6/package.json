@@ -1,0 +1,20 @@
+
+{
+  "name": "lab-6",
+  "version": "1.0.0",
+  "description": "ShopEasy Lite - GitHub Actions CI Practical",
+  "main": "index.js",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "build": "node -e \"require('fs').mkdirSync('dist',{recursive:true});require('fs').copyFileSync('index.js','dist/index.js')\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0"
+  }
+}
